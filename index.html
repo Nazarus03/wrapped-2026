@@ -5,10 +5,10 @@
 <title>Наш рік у Telegram</title><meta name="claude:search" content="Підсумок року листування у стилі Wrapped: вертикальні слайди зі статистикою повідомлень, голосових, реакцій і стікерів, фото-полароїдами, цитатами та фрагментами голосових із плеєром. Гортається згори вниз, яскраві кольорові теми й анімації.">
 <style>*{box-sizing:border-box;margin:0;padding:0}
 :root{--plum:#1a0b2e;--pink:#ff2e7e;--sun:#ffcf33;--violet:#6a35f5;--coral:#ff5f3a;--cream:#fff3e4;--her:#ff4f9a;--him:#35c8ff;--ink:#1a0b2e}
-html{scroll-snap-type:y proximity;scroll-behavior:smooth;background:var(--plum)}
+html{scroll-snap-type:y proximity;background:var(--plum)}
 body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;line-height:1.35;overflow-x:hidden}
 section{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:max(9vh,56px) 26px max(8vh,48px);background:var(--bg);color:var(--fg)}
-section.long{scroll-snap-align:start;align-items:flex-start}
+section.long{scroll-snap-align:none;align-items:flex-start}
 .in{position:relative;z-index:1;width:100%;max-width:520px}
 .plum{--bg:var(--plum);--fg:#fff;--ac:var(--pink);--ac2:var(--sun);--soft:rgba(255,255,255,.1);--mute:rgba(255,255,255,.68)}
 .pink{--bg:var(--pink);--fg:#fff;--ac:var(--sun);--ac2:var(--plum);--soft:rgba(26,11,46,.16);--mute:rgba(255,255,255,.85)}
@@ -177,6 +177,9 @@ h2{font-size:clamp(32px,9.4vw,52px);line-height:1.02;font-weight:900;letter-spac
 #zoom.show{display:flex;animation:zin .25s ease}
 #zoom img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 @keyframes zin{from{opacity:0}to{opacity:1}}
+
+section{scroll-snap-stop:normal}
+.fly{animation-play-state:paused}.on .fly{animation-play-state:running}
 </style></head>
 <body><div id="prog"><i></i></div>
 <section class="plum cover"><div class="blob b1"></div><div class="blob b2"></div><div class="in">
@@ -317,7 +320,7 @@ h2{font-size:clamp(32px,9.4vw,52px);line-height:1.02;font-weight:900;letter-spac
   [].slice.call(d.querySelectorAll('.chips')).forEach(function(h){[].slice.call(h.children).forEach(function(c,i){c.style.setProperty('--k',i);});});
   [].slice.call(d.querySelectorAll('section.cover, section.fx')).forEach(function(s){
     var em=['♥','❤️','💘','❤️‍🔥','♥','🥹'];
-    for(var i=0;i<16;i++){var x=d.createElement('span');x.className='fly';x.textContent=em[i%em.length];
+    for(var i=0;i<9;i++){var x=d.createElement('span');x.className='fly';x.textContent=em[i%em.length];
       x.style.left=(4+Math.random()*92)+'%';x.style.fontSize=(14+Math.random()*22)+'px';x.style.color='#ff2e7e';
       x.style.animationDuration=(7+Math.random()*8)+'s';x.style.animationDelay=(-Math.random()*12)+'s';s.appendChild(x);}
   });
